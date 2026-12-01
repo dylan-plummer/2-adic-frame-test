@@ -1,0 +1,23 @@
+300	{39,30,4;1,5,36}
+   E sum over eigenvalue(s) 9+-6  gamma [91, 1, 1, -14]  F 150  m 182  cubic False  -> char norm 2 vs m+1-D=0
+352	{25,24,2,1;1,2,24,25}
+   E sum over eigenvalue(s) 5+3  gamma [65, 10, -1, -1, 10]  F 110  m 208  cubic False  -> char norm 0 vs m+1-D=2
+   E sum over eigenvalue(s) 3+-5  gamma [65, -1, -1, 10, 10]  F 110  m 208  cubic False  -> char norm 0 vs m+1-D=2
+784	{70,69,56,10;1,14,60,70}
+   E sum over eigenvalue(s) -14+-70  gamma [29, -6, 1, 1, -6]  F 196  m 116  cubic True  -> char norm 0 vs m+1-D=2
+784	{115,96,20,1;1,20,96,115}
+   E sum over eigenvalue(s) 23+-25  gamma [29, 1, 1, -6, -6]  F 196  m 116  cubic True  -> char norm 0 vs m+1-D=2
+1500	{15,14,14,11;1,1,4,15}
+   E sum over eigenvalue(s) 5+0+-15  gamma [529, 73, -11, -2, 4]  F 750  m 1058  cubic False  -> char norm 2 vs m+1-D=0
+   E sum over eigenvalue(s) 0+-5+-15  gamma [529, -74, -11, 1, 4]  F 750  m 1058  cubic False  -> char norm 2 vs m+1-D=0
+12675	{594,550,60,1;1,30,550,594}
+   E sum over eigenvalue(s) 54+9  gamma [1012, 37, -2, -2, 583]  F 2535  m 5060  cubic False  -> char norm 0 vs m+1-D=2
+   E sum over eigenvalue(s) -11+-56  gamma [2538, -62, 3, 3, -972]  F 4225  m 7614  cubic False  -> char norm 0 vs m+1-D=2
+13872	{285,280,6,1;1,6,280,285}
+   E sum over eigenvalue(s) 19+-21  gamma [715, 1, 1, -50, -50]  F 1734  m 5720  cubic False  -> char norm 0 vs m+1-D=2
+   E sum over eigenvalue(s) -15+-21  gamma [817, -50, 1, 1, -152]  F 1734  m 6536  cubic False  -> char norm 0 vs m+1-D=2
+14196	{165,160,10,1;1,2,160,165}
+   E sum over eigenvalue(s) -11+-17  gamma [1275, -90, 1, 1, -90]  F 2366  m 7650  cubic False  -> char norm 2 vs m+1-D=0
+14536	{169,168,2,1;1,2,168,169}
+   E sum over eigenvalue(s) 13+11  gamma [1105, 78, -1, -1, 78]  F 2054  m 7820  cubic False  -> char norm 0 vs m+1-D=2
+   E sum over eigenvalue(s) 11+-13  gamma [1105, -1, -1, 78, 78]  F 2054  m 7820  cubic False  -> char norm 0 vs m+1-D=2

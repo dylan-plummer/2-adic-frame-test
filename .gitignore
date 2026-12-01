@@ -1,0 +1,7 @@
+tables/
+__pycache__/
+*.aux
+*.log
+*.out
+!data/*.out
+!data/recheck/*.out

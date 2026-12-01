@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\IA}[1]{\{#1\}}
+\title{Distance-regular graphs and $Q$-polynomial schemes\\excluded by the 2-adic frame test\\[4pt]
+\large Working note for the joint follow-up (draft, 1 December 2026)}
+\author{D.~Plummer and A.~Kova\v{l}}
+\date{1 December 2026 (rev.~c)}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Purpose.} This note collects the distance-regular and $Q$-polynomial parameter sets that fail the
+characteristic-vector test of the Krein-equality preprint
+(\url{https://github.com/dylan-plummer/srg-krein-equality-nonexistence}, Theorem~3.1 with Lemma~3.2).
+For each one it records the failing idempotent sum, the data needed to check it by hand, and what we know of the
+literature so far. Everything in Tables~\ref{tab:drg}--\ref{tab:q} was computed independently by both of us. The
+scripts and data are at \url{https://github.com/dylan-plummer/2-adic-frame-test}; its \texttt{README.md} says which
+script produces which table.
+
+\section{The test}
+Let $E$ be a sum of primitive idempotents of a symmetric association scheme on $n$ points that is closed under the
+Galois action, so that $E$ is rational. Let $E=\frac{1}{L}\sum_i \gamma_i A_i$ with $(\gamma_i)$ a primitive integral
+vector and $\gamma_0>0$. Then $G=\sum_i\gamma_iA_i$ is the Gram matrix of an integral tight frame in dimension
+$m=\operatorname{rank}E$, with frame constant $F=\frac1{\gamma_0}\sum_i k_i\gamma_i^2$. Let $w$ be a characteristic
+vector of a maximal integral overlattice that is $2$-local. Then
+\[
+F\,w^2\equiv n \pmod 8 \ \ (\gamma_0\text{ odd}),\qquad F\,w^2\equiv 0\pmod 8\ \ (\gamma_0\text{ even}),
+\]
+where the even case requires $E_0\not\le E$ (vanishing first moment); a sum containing $E_0$ is tested only
+when $\gamma_0$ is odd. If the cubic moment $\sum_i k_i\gamma_i^3$ vanishes and
+$\gamma_0$ is odd, the congruence lifts to mod~16. When $v_2(F)$ is small the lattice is unimodular at~2, and van der
+Blij's congruence turns this into a congruence mod~4 in $m$ and the determinant square class $\Delta$. Lemma~3.2
+computes $\Delta$ from $c=\gcd_i(\gamma_i-\gamma_0)$. In the tables, ``$t$ vs $m{+}1{-}\Delta$'' records the two
+residues mod~4 that must agree.
+
+\section{Distance-regular graphs}\label{sec:drg}
+\begin{table}[h]\centering\small
+\caption{Distance-regular arrays excluded by the test (beyond those in the preprint). The sums $E_\theta$ are indexed
+by eigenvalues. $\gamma$ is listed by distance $0,1,\dots,d$.}\label{tab:drg}
+\begin{tabular}{@{}rllrrll@{}}\toprule
+$v$ & array & sum & $F$ & $m$ & $\gamma$ & $t$ vs $m{+}1{-}\Delta$\\\midrule
+1326 & $\IA{50,42,9;1,2,42}$ & $E_{-6}$ & 170 & 585 & $(75,-9,1,-3)$ & 3 vs 1\\
+ 132 & $\IA{21,20,1;1,4,21}$ & $E_{-7}+E_{-1}$ & 110 & 54 & $(45,-10,1,12)$ & 2 vs 0\\
+ 574 & $\IA{40,39,1;1,3,40}$ & $E_{5}$ & 182 & 328 & $(104,13,-1,-8)$ & 0 vs 2\\
+1720 & $\IA{42,39,1;1,1,42}$ & $E_{7}+E_{-1}$ & 2795 & 816 & $(1326,208,-7,36)$ & 0 vs 2\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{$\IA{50,42,9;1,2,42}$ (1326 vertices, locally Hoffman--Singleton).}
+This is one of the two arrays of Problem~50 in the survey of van Dam, Koolen and Tanaka. The locally
+Hoffman--Singleton case is also left open in Proposition~6.1 of Koolen, Yu, Liang, Choi and Markowsky
+(arXiv:2311.09001v2). Makhnev and Nirova (Sib.\ \`Elektron.\ Mat.\ Izv.\ 18 (2021) 1075--1082) prove less: their
+Theorem~1 excludes $\IA{50,42,1;1,2,50}$, and their Theorem~2 excludes a distance-regular \emph{Terwilliger} graph
+with array $\IA{50,42,9;1,2,42}$. A graph with this array is locally Hoffman--Singleton exactly when it is a
+Terwilliger graph, so they settle Problem~50 but not the array. Our exclusion needs no such assumption. The companion
+$\IA{50,42,1;1,2,50}$ (1122 vertices) passes our test. The sums $E_{50}+E_{-6}$, $E_{11}+E_{-1}$ and
+$E_{50}+E_{11}+E_{-1}$ fail as well, consistently.
+
+\paragraph{The three covers in Geertsema--Godsil--Guo.}
+Table~4 of Geertsema, Godsil and Guo (arXiv:2504.00129) lists $\IA{21,20,1;1,4,21}$, $\IA{40,39,1;1,3,40}$ and
+$\IA{42,39,1;1,1,42}$ as feasible. All three fail our test, with the sums given in Table~\ref{tab:drg}.
+For 132 and 1720 the complementary sum with $E_0$ added ($E_{21}+E_3$, $E_{42}+E_{-6}$) fails too. For 574 the
+other failing sums are $E_{40}+E_5$ and $E_{-1}+E_{-8}$; the complement $I-E_5$ has $\gamma_0$ even and contains
+$E_0$, so it is not tested.
+
+\paragraph{$\IA{69,56,10;1,14,60}$ (392 vertices).} This array is excluded in the preprint (third moment,
+$E_{-15}$, $\gamma=(23,-5,2,-5)$, $F=196$, $m=46$). Makhnev, Isakova and Nirova (Sib.\ \`Elektron.\ Mat.\ Izv.\ 16
+(2019) 1254--1259) have an earlier nonexistence claim, which the preprint should cite. It is still marked open
+(\texttt{?}) in Williford's 3-class table.
+
+\subsection{Antipodal distance-regular covers of $K_n$}\label{sec:covers}
+Scope: $\IA{n-1,(r-1)c_2,1;1,c_2,n-1}$ with $n\le1300$ and all $r$. The filters are integral eigenvalues and
+multiplicities, the counting conditions, the Krein conditions and the absolute bound. Kova\v l's scan, with his own
+code, found 101 excluded arrays, 76 of them not already excluded by the rank congruence. Our independent rescan
+with the same scope (complete) also finds exactly 101, and the two lists agree array by array (eigenvalues,
+multiplicities, failing sum, $F$ and $m$). Of the 51\,608 arrays with integral eigenvalues, 44\,921 fail integrality
+of the multiplicities, 95 the Krein conditions and 15 the absolute bound. Of the remaining 6\,577, 639 have $k a_1$
+odd and so fail the handshake condition (none of them fails the test), which leaves 5\,938 arrays that pass all
+filters. (The 7\,837 arrays with $\delta=0$ and irrational $\theta=-\tau=\sqrt{n-1}$ are outside the scope; their only
+rational sums are $E_{-1}$, $E_\theta+E_\tau$ and those with $E_0$ added, and they cannot fail.) All 101 are in
+Table~\ref{tab:covers}. Its last column marks the arrays that were already excluded:
+\begin{itemize}\itemsep0pt
+\item \emph{4.4.4}: BCN Theorem~4.4.4 (an eigenvalue $\theta_i$ of multiplicity $f<k$ forces $i\in\{1,d\}$ and
+  $(\theta_i+1)\mid b_1$). Eight arrays: 510, both on 1430, both on 2030, 2860, 3003 and 6630.
+\item \emph{GH(i)}: Godsil--Hensel, in the form of Coutinho, Godsil, Shirazi and Zhan (arXiv:1504.00085,
+  Theorem~3.1(i)): if $r>2$, $\beta\in\{\theta,\tau\}$ and $n>m_\beta-r+3$, then $(\beta+1)\mid c_2$. Seven arrays, three of
+  them not caught by 4.4.4: 606 ($\theta=20$, $m=101$, $21\nmid14$), 4062 ($\tau=-52$, $m=677$, $51\nmid119$) and
+  6942 ($\theta=68$, $m=1157$, $69\nmid184$). This condition is weaker than the $f<k$ hypothesis of 4.4.4, which is
+  why 4.4.4 misses these three.
+\item \emph{GH(f)}: the same theorem, condition (f): if $c_2=1$, then $(n-r)\mid(n-1)$. It excludes six of the
+  seven arrays with $c_2=1$ (106\,500, 323\,950, 483\,340, 931\,320, 1\,015\,000 and 1\,395\,292). The seventh,
+  $\IA{42,39,1;1,1,42}$ on 1720 vertices, passes (f).
+\item \emph{Dak}: Dakessian (Zenodo, doi:10.5281/zenodo.24445836, 22 November 2026) excludes nine of the arrays with
+  the rank congruence for a sum of two eigenspaces: all eight arrays with $\delta=2$ (75, 867, 1859, 2523, 4335, 9295,
+  14\,375 and 22\,707, by his Theorem~5.2) and $\IA{72,68,1;1,2,72}$ on 2555 vertices (his Table~2).
+\item \emph{RC}: his rank congruence (Theorem~4.2, with $l=l_{\min}$ or $2l_{\min}$) also excludes 16 arrays that
+  his preprint does not list: the four with $r=2$ (already 4.4.4) and twelve more, on 3315, 4030, 7150, 10\,150,
+  16\,575, 18\,590, 26\,702, 29\,427, 50\,750, 82\,875, 241\,670 and 253\,750 vertices. For example, for 4030,
+  $U=\{11\}$, $m_U=2170$ and $l=650$.
+\end{itemize}
+Conditions (a), (b), (e), (g) and (h) of the same theorem exclude none of the 101 (\texttt{code/classical.py}). The four
+arrays with $r=2$ also fail the Taylor condition: they are double covers of $K_n$ with $n$ odd, while a regular two-graph has an even
+number of points (BCN \S1.5). They are already marked 4.4.4. So 17 arrays
+fail a classical condition and 25 are excluded by the rank congruence (Theorem~4.2 applied to every set of
+eigenvalues, \texttt{code/thm42.py}; it rejects none of the other 6\,476 arrays that pass integrality, Krein and the absolute bound). These overlap in
+the four arrays with $r=2$, so 38 were excluded before. That leaves 63 that are new as far as we know; 75 are not
+listed in earlier work. Kova\v l's counts, with his own code, are the same (17, 25, 38, 63), and his rank-congruence
+column agrees with ours sum by sum.
+
+\paragraph{The original Godsil--Hensel paper.} We also checked the conditions as printed in Godsil and Hensel
+(J.\ Combin.\ Theory Ser.~B 56 (1992) 205--238, Section~3 and Theorem~5.4), with our own script
+(\texttt{code/gh\_original.py}), which reproduces all nine examples given in the paper. The conditions are the
+feasibility conditions (F1)--(F3); Lemma~3.3, $n\le c_2(2r-1)$; Theorem~3.4 for $c_2=1$; the Krein bound
+$\theta^3\ge n-1$ for $r>2$; the absolute bound; Lemma~3.5; and the group divisible design condition, Theorem~5.4, for
+$\delta=0$. On the 101 arrays they give exactly the same 17. None of the 101 has $\delta=0$, so Theorem~5.4 does not
+apply. Lemma~3.5 is printed without the hypothesis $r>2$ that Coutinho, Godsil, Shirazi and Zhan add. Read that way,
+it also catches the four arrays with $r=2$, which are marked 4.4.4 already. Condition (F2), that $c_2$ is even when $n$
+is even, is the handshake condition that removes the 639 arrays mentioned above. The results of Sections~9 and~12
+assume a cyclic cover or a fiber-fixing automorphism, so they are not feasibility conditions. The paper contains no
+table of parameter sets.
+
+\paragraph{BCN \S12.5.} The section gives constructions only. None of the 101 arrays has the parameters of one of
+its constructions that exist (symplectic and Hensel covers, Proposition~12.5.3, and generalized quadrangles of known
+order with a spread). Eight arrays have the form $\IA{st,s(t-1),1;1,t-1,st}$ of Proposition~12.5.2, for the orders
+$(s,t)=(10,15)$, $(15,35)$, $(14,51)$ and $(26,39)$ and their duals, none of which is known to occur (1661, 2416,
+8416, 18\,936, 10\,725, 37\,180, 27\,405 and 40\,600 vertices). For these arrays $\theta=s=r-1$ and $\tau=-t$, and the
+distance-1-or-3 graph is strongly regular with parameters $((s+1)(st+1),\,s(t+1),\,s-1,\,t+1)$, the parameters of the
+point graph of a generalized quadrangle of order $(s,t)$. Every failing sum has $\gamma_1=\gamma_3$, so it is an
+eigenspace sum of this strongly regular graph, and the strongly regular graph itself fails the test. So no
+generalized quadrangle of these orders exists, with or without a spread; these four orders are among those excluded
+in Kova\v l's note \emph{Generalized quadrangles excluded by two discriminant conditions} (Zenodo,
+doi:10.5281/zenodo.24658670, 2026).
+
+\paragraph{Literature not seen in full.} Gavrilyuk and Makhnev (Math.\ Notes 89 (2011) 633--644) are the source of
+the two arrays of Problem~50. We could not obtain the full text; according to the van Dam--Koolen--Tanaka survey and
+the abstract, it contains no nonexistence result.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}rlrlcrrl@{}}
+\caption{Antipodal covers $\IA{n-1,(r-1)c_2,1;1,c_2,n-1}$ of $K_n$, $n\le1300$, excluded by the test. Eigenvalues
+$\theta>-1>\tau$ are shown with their multiplicities; $-1$ has multiplicity $n-1$. One failing sum is shown per
+array. The last column marks earlier exclusions (see the text).}\label{tab:covers}\\\toprule
+$v$ & array & $r$ & $\theta,\tau$ & sum & $F$ & $m$ & earlier\\\midrule\endfirsthead
+\toprule $v$ & array & $r$ & $\theta,\tau$ & sum & $F$ & $m$ & earlier\\\midrule\endhead
+\bottomrule\endfoot
+\input{covers_rows.tex}
+\end{longtable}}
+
+\subsection{Side results from the rescan of the BCN files}
+A rescan of the 22 linked BCN intersection-array files found 51 arrays that our earlier 15-file scan had missed.
+\begin{itemize}\itemsep0pt
+\item Two of them fail the test, but both are already infeasible: $\IA{21,16,6,1;1,6,16,21}$ on 100 vertices
+  (absolute bound) and $\IA{154,150,15,1;1,15,150,154}$ on 1850 vertices (Krein conditions).
+\item The file IA4B lists $\IA{80,79,72,32;1,8,48,80}$ on 2530 vertices. Its eigenvalues are $\pm80$, $0$ and
+  $\pm2\sqrt{82}$. The multiplicity of $0$ is $79948/41$ and that of $\pm2\sqrt{82}$ is $11850/41$, so the array is
+  not feasible as printed, probably because of a typo.
+\end{itemize}
+
+\subsection{Two infinite families of covers}\label{sec:families}
+Twelve rows of Table~\ref{tab:covers} belong to two infinite families. In both, a single eigenspace $E_\theta$ fails
+the test, for a reason that can be read off from closed forms. For a cover
+$\IA{n-1,(r-1)c_2,1;1,c_2,n-1}$ write $\delta=n-2-rc_2$, so that $\theta,\tau$ are the roots of
+$x^2-\delta x-(n-1)$. The standard sequence of $\theta$ is
+$u=(1,\ \theta/(n-1),\ u_2,\ -1/(r-1))$, where $u_2$ comes from the three-term recurrence. Below, $\gamma$ is the primitive integral multiple of $u$.
+
+\begin{theorem}[Dakessian, Corollary~5.3]\label{thm:famA}
+Let $q$ be a positive integer with $q\equiv2\pmod3$ such that every prime factor of $q$ is $\equiv1\pmod4$.
+Then there is no antipodal distance-regular triple cover of $K_{q^2}$ with $\delta=2$, that is, no
+distance-regular graph with intersection array
+\[\IA{q^2-1,\ 2(q^2-4)/3,\ 1;\ 1,\ (q^2-4)/3,\ q^2-1}\qquad(v=3q^2).\]
+\end{theorem}
+This is the second family of Corollary~5.3 in Dakessian's preprint (22 November 2026), which also excludes the
+$(s-2)$-fold covers $(s^2,s-2,s+2)$ and, in his Theorem~5.2, every $\delta=2$ cover $(s^2,r,(s^2-4)/r)$ with $s$ as above,
+$h=\gcd(r,s-2)\equiv3\pmod4$ and every prime factor of $r/h$ congruent to $1\pmod4$. His proof uses
+$E_{1-s}+E_{-1}$; since $E_\theta=I-E_0-E_{1-s}-E_{-1}$, the single eigenspace $E_\theta$ below gives the same
+obstruction. We found the family independently and keep our short proof for reference.
+\begin{proof}
+Here $\theta=q+1$ and $\tau=1-q$, with $m=m(\theta)=q(q-1)$ and $\gamma=(2(q-1),\,2,\,-1,\,-(q-1))$. The valencies are
+$k_i=(1,\,q^2-1,\,2(q^2-1),\,2)$, so $F=\gamma_0^{-1}\sum_ik_i\gamma_i^2=6q$. The cubic moment is
+$6(q-1)(q^2-q+2)\neq0$. Since $\gamma_0$ is even and $E_0\not\le E_\theta$, the condition is
+$Fw^2\equiv0\pmod8$. Because $q$ is odd, $v_2(F)=1$ and the residue is $t=0$. Further
+$c=\gcd(\gamma_i-\gamma_0)=\gcd(4-2q,\,1-2q,\,3-3q)=3$ because $q\equiv2\pmod3$, and $\gcd(\gamma_0,c)=\gcd(2(q-1),3)=1$,
+as Lemma~3.2 requires. The odd primes of $F/c=2q$ are all
+$\equiv1\pmod4$, so Lemma~3.2 gives $\Delta\equiv3^{m+1}\equiv3\pmod4$ ($m$ is even). Hence
+$m+1-\Delta\equiv q(q-1)-2\equiv2\pmod4$, because $4\mid q-1$. This contradicts $t=0$.
+\end{proof}
+The first members are $q=5,17,29,41,53,65$, on $75$, $867$, $2523$, $5043$, $8427$ and $12675$ vertices. All of
+them pass the integrality, Krein and absolute-bound filters, and we checked every member with $q\le80$ by machine.
+The first three (75, 867 and 2523 vertices) are rows of Table~\ref{tab:covers}. The hypotheses are sharp for this sum. If
+some prime factor of $q$ is $\equiv3\pmod4$ (for example $q=77$), Lemma~3.2 does not determine $\Delta$. If every prime
+factor is $\equiv1\pmod4$ but $q\equiv1\pmod3$, then $c=1$, so $\Delta\equiv1$ and $m+1-\Delta\equiv m\equiv0$, and the
+sum passes.
+
+\begin{theorem}\label{thm:famB}
+Let $c\ge2$ be an integer such that every prime factor of $4c+1$ is $\equiv1\pmod4$, and put $n=4c^2+2c-1$ and
+$r=4c+2$. Then there is no antipodal distance-regular $r$-cover of $K_n$ with $c_2=c$ (equivalently $\delta=-3$), that
+is, no distance-regular graph with intersection array
+\[\IA{n-1,\ c(4c+1),\ 1;\ 1,\ c,\ n-1}\qquad(v=rn).\]
+\end{theorem}
+\begin{proof}
+Here $\theta=2c-1$ and $\tau=-2c-2$, with $m=m(\theta)=2n(c+1)$, $a_1=c-3$ and $b_1=c(4c+1)$. From
+$n-1=2(2c-1)(c+1)$ we get $u=(1,\ \tfrac1{2(c+1)},\ -\tfrac1{2(c+1)(4c+1)},\ -\tfrac1{4c+1})$, so
+$\gamma=(2(c+1)(4c+1),\,4c+1,\,-1,\,-2(c+1))$. With $k_i=(1,\,n-1,\,(4c+1)(n-1),\,4c+1)$ this gives
+$F=2(2c+1)(4c+1)$, and the cubic moment $8c(2c+1)(4c+1)\bigl(8(c+1)^3+n-1\bigr)$ is nonzero. Here $\gamma_0$ is
+even, $v_2(F)=1$ and $t=0$. The differences
+$\gamma_i-\gamma_0$ are $-(2c+1)(4c+1)$, $-(2c+1)(4c+3)$ and $-4(c+1)(2c+1)$, so $c_{\gcd}=2c+1$, and
+$\gcd(\gamma_0,c_{\gcd})=\gcd(2(c+1)(4c+1),2c+1)=1$. The odd primes of
+$F/c_{\gcd}=2(4c+1)$ are all $\equiv1\pmod4$, so $\Delta\equiv(2c+1)^{m+1}\equiv2c+1\pmod4$. Since $n$ is odd,
+$m+1-\Delta\equiv2(c+1)-2c=2\pmod4$, which contradicts $t=0$.
+\end{proof}
+The members begin $c=3,4,6,7,9,10,13,15,16,18,21,22,24,\dots$ ($c=2$ is not one, since $4c+1=9$).
+Every member with $c\le64$ passes the other filters, and we checked them by
+machine. The first, $c=3$, is $\IA{40,39,1;1,3,40}$ on 574
+vertices, which Geertsema--Godsil--Guo list as feasible in their Table~4. The members with $n\le1300$ ($c\le17$; $c=17$ is not a member, since $4c+1=69$) are
+the nine Table~\ref{tab:covers} rows on 574, 1278, 4030, 6270, 12\,958, 17\,598, 37\,854, 57\,598 and 69\,630 vertices.
+Theorem~\ref{thm:famB} is not covered by Dakessian, who reports no family for $\delta=-2$ and does not treat
+$\delta=-3$. Of its nine members with $n\le1300$, only the one on 4030 vertices is also caught by the rank congruence
+(Kova\v l).
+
+\section{$Q$-polynomial schemes (Williford's tables)}\label{sec:q}
+Source: the Internet Archive copies of 29 April 2025 of \texttt{qprim3table} and \texttt{tableqbip4}. The live
+\texttt{uwyo.edu} files returned HTTP~500 when we checked. Both of us checked all six entries, each with our own code.
+\begin{table}[h]\centering\small
+\caption{Open (\texttt{?}) entries of Williford's tables that fail the test.}\label{tab:q}
+\begin{tabular}{@{}rlcrrrl@{}}\toprule
+$n$ & Krein array & sum & $F$ & $m$ & $t$ vs $m{+}1{-}\Delta$ & remark\\\midrule
+375 & $\{34,\frac{45}{2},\frac72;1,\frac52,\frac{63}{2}\}$ & $E_2$ & 125 & 306 & 0 vs 2 & (a)\\
+2060 & $\{29,\frac{2800}{103},\frac{750}{29};1,\frac{290}{103},\frac{120}{29}\}$ & $E_3$ & 5974 & 1750 & 2 vs 0 & (b)\\
+2350 & $\{174,\frac{7500}{47},\frac{875}{29};1,\frac{725}{47},\frac{4200}{29}\}$ & $E_3$ & 2726 & 375 & 1 vs 3 & (b)\\
+2738 & $\{221,\frac{407}{2},\frac{15}{2};1,\frac{37}{2},\frac{429}{2}\}$ & $E_2$ & 2738 & 2431 & 1 vs 3 & (b)\\
+812 & $\{21,20,\frac{539}{29},\frac{63}{5};1,\frac{70}{29},\frac{42}{5},21\}$ & $E_1$, $E_3$ & 116 & 21, 385 & 3 vs 1 & (c)\\
+7372 & $\{133,132,\frac{12274}{97},\frac{399}{11};1,\frac{627}{97},\frac{1064}{11},133\}$ & $E_1$, $E_3$ & 388 & 133, 3553 & 3 vs 1 & (c)\\
+\bottomrule\end{tabular}
+\end{table}
+
+\noindent Remarks.
+\begin{enumerate}\itemsep0pt
+\item[(a)] This entry is not new. The failing eigenspace is an eigenspace of the fusion srg$(375,170,85,70)$ (classes
+  $1\cup2$), which is already marked nonexistent in Brouwer's table.
+\item[(b)] Here too the failing eigenspace is an eigenspace of a fusion srg, so the scheme falls together with that
+  srg's parameter set under the second-moment srg test: srg$(2060,1450,1008,1050)$ for 2060,
+  srg$(2350,1740,1298,1260)$ for 2350, and srg$(2738,748,162,220)$ for 2738. All three lie beyond the range of
+  Brouwer's srg table.
+\item[(c)] These entries need the scheme itself: $q^1_{11}=0$ makes the cubic moment vanish, and the mod-16 lift is
+  essential. Here $\gamma=(3,1,0,-1,-3)$ for 812 and $(7,1,0,-1,-7)$ for 7372. The 812 scheme would be an antipodal
+  double cover of the open srg$(406,165,68,66)$, which is not excluded. The 7372 scheme has quotient
+  srg$(3686,1309,444,476)$.
+\end{enumerate}
+The second 2738 entry, $\langle2738,184\rangle$, is not excluded. As controls, no existing scheme in the tables fails,
+and the failures among entries already marked nonexistent agree with the tables.
+
+\section*{Use of AI}
+On D.~Plummer's side, the scans, the scripts and the drafts of the text were produced with Claude Opus~5.5
+(Anthropic) under his direction; the comparison with Kova\v l's list and the checks of the classical conditions were
+run in separate sessions. On A.~Kova\v l's side, \textbf{[to be supplied by A.K.]}; a third, blind recount of the
+cover list was made by a JetBrains Junie session on GPT-6.2 Astra (OpenAI), given only the statement of the test and
+the scope. The authors checked all results and are responsible for the text.
+
+\end{document}
