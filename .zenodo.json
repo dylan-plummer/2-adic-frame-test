@@ -1,0 +1,12 @@
+{
+  "title": "Distance-regular graphs and Q-polynomial schemes excluded by the 2-adic frame test",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Note, programs and data: the characteristic-vector (2-adic frame) test applied to every rational idempotent sum of distance-regular graphs and of Williford's feasible Q-polynomial schemes. It excludes the distance-regular graph {50,42,9;1,2,42}, 101 antipodal distance-regular covers of K_n with n <= 1300 (63 of them new as far as we know, including an infinite family with delta = -3), and six open entries of Williford's tables.",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"},
+    {"name": "Kovaľ, Anton", "affiliation": "AI Lead, VÚB banka, Bratislava, Slovakia", "orcid": "0009-0009-3182-6626"}
+  ],
+  "keywords": ["distance-regular graph", "antipodal cover", "Q-polynomial association scheme", "integral lattice", "nonexistence"],
+  "license": "cc-by-4.0"
+}
