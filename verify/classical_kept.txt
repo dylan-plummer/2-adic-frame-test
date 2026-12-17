@@ -1,0 +1,1 @@
+arrays failing some classical condition: 1212 of 5938; by condition {'Taylor': 743, 'GH(f)': 191, 'GH(i)': 278, 'BCN4.4.4': 344} ; remaining 4726

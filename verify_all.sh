@@ -22,6 +22,7 @@ run_cmp cover_table.txt $PY cover_table.py
 run_cmp "$ROOT/note/covers_rows.tex" $PY cover_table.py --tex
 echo "cover_table.py reproduces cover_table.txt and note/covers_rows.tex"
 run_cmp classical.txt $PY classical.py
+run_cmp classical_kept.txt $PY classical.py --kept
 run_cmp gh_original.txt $PY gh_original.py data
 run_cmp thm42.txt $PY thm42.py data
 echo "classical.py, gh_original.py and thm42.py reproduce their recorded outputs"

@@ -1,6 +1,6 @@
 # Distance-regular graphs and Q-polynomial schemes excluded by the 2-adic frame test
 
-Dylan Plummer and Anton Kovaľ. Version 1.0, 16 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
+Dylan Plummer and Anton Kovaľ. Version 1.0, 17 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
 
 ## Results
 
@@ -48,7 +48,7 @@ every rational sum of primitive idempotents of a symmetric association scheme.
 | `verify/reproduce.py` | Table 1, the further failing sums of Section 3 and the side results of Section 3.3 (`reproduce.txt`) |
 | `verify/cover_scan.py` | the scan of antipodal covers of K_n: exact feasibility (integrality, counting, Krein, absolute bound) and the test on every rational idempotent sum; its output for n ≤ 1300 is `data/covers_a.tsv` (n ≤ 900) and `data/covers_b.tsv` |
 | `verify/cover_table.py` | Table 2 (`--tex` gives `note/covers_rows.tex`), the earlier exclusions and the counts of Section 4.1 (`cover_table.txt`) |
-| `verify/classical.py` | BCN Theorem 4.4.4 and the Godsil–Hensel conditions (a)–(i) of Coutinho–Godsil–Shirazi–Zhan on the 101 arrays (`classical.txt`) |
+| `verify/classical.py` | BCN Theorem 4.4.4 and the Godsil–Hensel conditions (a)–(i) of Coutinho–Godsil–Shirazi–Zhan on the 101 arrays (`classical.txt`); with `--kept`, plus the Taylor condition, on all 5,938 arrays that pass the filters: 1,212 fail (`classical_kept.txt`) |
 | `verify/gh_original.py` | the conditions of the original Godsil–Hensel paper as printed, with its nine examples as controls (`gh_original.txt`) |
 | `verify/thm42.py` | Dakessian's rank congruence (Theorem 4.2) on every array of the scan (`thm42.txt`) |
 | `verify/families.py` | the full test on the three families beyond n ≤ 1300, q ≤ 80, c ≤ 64 and q ≤ 89 (`families_A.txt`, `families_B.txt`, `families_C.txt`) |
