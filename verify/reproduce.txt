@@ -17,8 +17,20 @@
     sum 7+-1 gamma [1326, 208, -7, 36] F 2795 m 816 zero cubic False -> char norm 0 vs m+1-D=2
 392 (69, 56, 10) (1, 14, 60) feasible
     sum -15 gamma [23, -5, 2, -5] F 196 m 46 zero cubic True -> char norm 2 vs m+1-D=0
-100 (21, 16, 6, 1) (1, 6, 16, 21) absolute
-1850 (154, 150, 15, 1) (1, 15, 150, 154) krein
+100 (21, 16, 6, 1) (1, 6, 16, 21) infeasible:absolute
+    sum 7 gamma [3, 1, 0, -1, -3] F 20 m 15 zero cubic True -> char norm 1 vs m+1-D=3
+    sum -3 gamma [7, -1, 0, 1, -7] F 20 m 35 zero cubic True -> char norm 1 vs m+1-D=3
+    sum -9 gamma [7, -3, 2, -3, 7] F 100 m 7 zero cubic True -> char norm 1 vs m+1-D=3
+1850 (154, 150, 15, 1) (1, 15, 150, 154) infeasible:krein
+    sum 14 gamma [11, 1, 0, -1, -11] F 50 m 407 zero cubic True -> char norm 1 vs m+1-D=3
+    sum -11 gamma [14, -1, 0, 1, -14] F 50 m 518 zero cubic True -> char norm 0 vs m+1-D=2
+    sum 154+-11 gamma [519, -36, 1, 38, -517] F 1850 m 519 zero cubic False -> char norm 1 vs m+1-D=3
+    sum 14+4+-31 gamma [1331, 36, -1, -38, 517] F 1850 m 1331 zero cubic False -> char norm 1 vs m+1-D=3
+    sum 4+-11+-31 gamma [1442, -38, -1, 36, 406] F 1850 m 1442 zero cubic False -> char norm 0 vs m+1-D=2
+    sum 154+4+-11+-31 gamma [39, -1, 0, 1, 11] F 50 m 1443 zero cubic False -> char norm 1 vs m+1-D=3
+300 (21, 16, 10, 1) (1, 2, 16, 21) infeasible:absolute
+    sum -3+-9 gamma [91, -14, 1, 1, -14] F 150 m 182 zero cubic False -> char norm 2 vs m+1-D=0
+    sum 21+7+1 gamma [59, 14, -1, -1, 14] F 150 m 118 zero cubic False -> char norm 2 vs m+1-D=0
 == multiplicities of {80,79,72,32;1,8,48,80} (IA4B)
    theta -80 m 1  v = 2530
    theta -2*sqrt(82) m 11850/41  v = 2530

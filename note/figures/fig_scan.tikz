@@ -1,0 +1,28 @@
+\begin{tikzpicture}[every node/.style={font=\small},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,fill=white,text width=3.3cm,minimum height=1.3cm},
+  note/.style={align=center,font=\footnotesize,text=black!70},
+  leaf/.style={draw,very thick,rounded corners=2pt,align=center,inner sep=2pt,fill=white,text width=3.3cm,minimum height=1.25cm,font=\footnotesize},
+  arr/.style={->,thick}]
+\node[box] (t0) at (0,0) {51{,}608 arrays with\\ integral eigenvalues};
+\node[box] (t1) at (4.3,0) {6{,}577 pass\\ integrality, Krein\\ and absolute bound};
+\node[box] (t2) at (8.6,0) {5{,}938 pass the\\ handshake condition};
+\node[box] (t3) at (12.9,0) {\textbf{101} fail the\\ 2-adic frame test};
+\draw[arr] (t0) -- (t1);
+\draw[densely dotted,black!60] (2.15,0) -- (2.15,-0.8);
+\node[note,anchor=north] at (2.15,-0.8) {removed:\\ 44{,}921 multiplicities\\ 95 Krein\\ 15 absolute bound};
+\draw[arr] (t1) -- (t2);
+\draw[densely dotted,black!60] (6.45,0) -- (6.45,-0.8);
+\node[note,anchor=north] at (6.45,-0.8) {removed:\\ 639 with $ka_1$ odd};
+\draw[arr] (t2) -- (t3);
+\draw[densely dotted,black!60] (10.75,0) -- (10.75,-0.8);
+\node[note,anchor=north] at (10.75,-0.8) {5{,}837 pass the test};
+\draw[thick] (t3.south) -- (12.9,-2.75) -- (0,-2.75);
+\draw[arr] (0,-2.75) -- (0,-3.05);
+\node[leaf,draw=pA,anchor=north] at (0,-3.05) {17 fail a classical\\ condition (4 of them\\ also the rank congruence)};
+\draw[arr] (4.3,-2.75) -- (4.3,-3.05);
+\node[leaf,draw=pF,anchor=north] at (4.3,-3.05) {21 more fail the\\ rank congruence};
+\draw[arr] (8.6,-2.75) -- (8.6,-3.05);
+\node[leaf,draw=pG,anchor=north] at (8.6,-3.05) {8 more: fusion srg\\ excluded by \cite[Thm.~1.1]{K}};
+\draw[arr] (12.9,-2.75) -- (12.9,-3.05);
+\node[leaf,draw=black,anchor=north] at (12.9,-3.05) {\textbf{55} outside these\\ comparisons};
+\end{tikzpicture}

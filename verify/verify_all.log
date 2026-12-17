@@ -1,0 +1,17 @@
+== Section 3: Table 1, further failing sums and side results
+reproduce.py reproduces reproduce.txt
+== Section 4: Table 2 and the counts from the stored scan (data/covers_a.tsv, data/covers_b.tsv)
+cover_table.py reproduces cover_table.txt and note/covers_rows.tex
+classical.py, gh_original.py and thm42.py reproduce their recorded outputs
+== Section 4.5: the three families beyond n <= 1300
+families.py reproduces families_A.txt, families_B.txt and families_C.txt
+== further families: incidence graphs of symmetric designs and antipodal covers of K_{n,n}
+family_scan.py reproduces data/designs.tsv and data/knn.tsv
+== Figures 1 and 2
+mkfig.py reproduces fig_scan.tikz, fig_covers.tikz and covers.tsv
+== Section 5: Williford's tables (Internet Archive copies of 29 April 2025)
+wb25_qprim3table.html: OK
+wb25_tableqbip4.html: OK
+wb25_tableqbip5.html: OK
+qpoly_frame_exact.py, galois_sums_exact.py and list_projector_sums_exact.py reproduce their recorded outputs
+ALL CHECKS PASS

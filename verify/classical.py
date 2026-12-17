@@ -3,7 +3,7 @@ Godsil-Hensel conditions as stated in Coutinho-Godsil-Shirazi-Zhan, arXiv:1504.0
 Theorem 4.4.4 (an eigenvalue theta_i != k of multiplicity f < k forces i in {1,d} and (theta_i + 1) | b_1).
 Prints, per array, the conditions it fails, and the totals."""
 import glob, os
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 from math import isqrt
 rows = []
 for f in sorted(glob.glob(os.path.join(DATA, 'covers_*.tsv'))):

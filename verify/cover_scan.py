@@ -2,7 +2,7 @@
 
 Feasibility used here (all exact): positive integral multiplicities; v k and v k a1/6 integral; Krein conditions
 q^k_ij >= 0; absolute bound.  Frame test = Theorem 3.1 + Lemma 3.2 of the Krein-equality preprint
-(krein_unified_20261122/frame_check.criterion) on every rational sum of primitive idempotents, as in its Section 8:
+(frame_check.criterion, the same file as in the Krein-equality repository) on every rational sum of primitive idempotents, as in its Section 8:
 sums without E_0 always, sums with E_0 only for odd norms (case (a)).
 usage: cover_scan.py NMIN NMAX > covers.tsv"""
 import sys, itertools
@@ -32,7 +32,8 @@ def cos_seq(theta, b, c, k):
         u.append(sp.expand(((theta - a) * u[i] - C[i] * u[i - 1]) / B[i]))
     return u
 
-def analyse(b, c):
+def analyse(b, c, force=False):
+    """force=True: after a counting, Krein or absolute-bound failure, record it and still test the sums."""
     d = len(b); k0 = b[0]
     kv = [1]
     for i in range(d): kv.append(kv[-1] * b[i] // c[i])
@@ -55,19 +56,25 @@ def analyse(b, c):
     # feasibility
     for t, m, u, fi in eig:
         if not (m.is_rational and m.is_integer and m > 0): return n, 'mult', None
-    if (n * k0) % 2 or (n * k0 * (k0 - b[0] - 0) if False else 0): pass
     a1 = k0 - b[1] - c[0]
-    if (n * k0) % 2 or (n * k0 * a1) % 6: return n, 'counting', None
+    status = 'feasible'
+    if (n * k0) % 2 or (n * k0 * a1) % 6:
+        if not force: return n, 'counting', None
+        status = 'infeasible:counting'
     # Krein + absolute bound
     E = [(m, u) for t, m, u, fi in eig]
     for i, j in itertools.combinations_with_replacement(range(len(E)), 2):
         support = 0
         for l in range(len(E)):
             q = sp.radsimp(sp.simplify(E[i][0] * E[j][0] / n * sum(kv[h] * E[i][1][h] * E[j][1][h] * E[l][1][h] for h in range(d + 1))))
-            if q < 0: return n, 'krein', None
+            if q < 0:
+                if not force: return n, 'krein', None
+                status = 'infeasible:krein'
             if q != 0: support += E[l][0]
         bound = E[i][0] * E[j][0] if i != j else E[i][0] * (E[i][0] + 1) / 2
-        if support > bound: return n, 'absolute', None
+        if support > bound:
+            if not force: return n, 'absolute', None
+            status = 'infeasible:absolute'
     # rational projector sums
     nonprin = [fi for fi, f in enumerate(facs) if f.eval(k0) != 0]
     prin = [fi for fi, f in enumerate(facs) if f.eval(k0) == 0][0]
@@ -97,7 +104,7 @@ def analyse(b, c):
             if v:
                 lab = '+'.join(str(groups[fi][0][0]) if len(groups[fi]) == 1 else 'E[' + str(facs[fi].as_expr()) + ']' for fi in S)
                 fails.append((lab, g, int(F), int(m), cub, v))
-    return n, 'feasible', fails
+    return n, status, fails
 
 if __name__ == '__main__':
     NMIN, NMAX = int(sys.argv[1]), int(sys.argv[2])
