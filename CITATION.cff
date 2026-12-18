@@ -10,5 +10,6 @@ authors:
     orcid: "https://orcid.org/0009-0009-3182-6626"
 date-released: 2026-12-17
 version: "1.0"
+doi: 10.5281/zenodo.25394238
 license: CC-BY-4.0
 repository-code: "https://github.com/dylan-plummer/2-adic-frame-test"

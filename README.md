@@ -1,6 +1,8 @@
 # Distance-regular graphs and Q-polynomial schemes excluded by the 2-adic frame test
 
-Dylan Plummer and Anton Kovaľ. Version 1.0, 17 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25394238.svg)](https://doi.org/10.5281/zenodo.25394238)
+
+Dylan Plummer and Anton Kovaľ. Version 1.0, 17 December 2026. Archived at [doi:10.5281/zenodo.25394238](https://doi.org/10.5281/zenodo.25394238). Preprint: [`note/note.pdf`](note/note.pdf).
 
 ## Results
 
